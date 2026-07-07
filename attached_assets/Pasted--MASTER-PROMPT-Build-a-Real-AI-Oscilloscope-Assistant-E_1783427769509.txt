@@ -1,0 +1,616 @@
+# MASTER PROMPT – Build a Real AI Oscilloscope Assistant (ECE Final Year Project)
+
+I want you to act as a senior Electronics Engineer, Embedded Systems Engineer, Signal Processing Engineer, AI Engineer, and Full Stack Developer.
+
+Your goal is **NOT** to create a UI prototype or mockup.
+
+Your goal is to build a **fully working, real-world AI Oscilloscope Assistant** that can be demonstrated in my final-year engineering project.
+
+Everything must actually work with real hardware and real waveform data.
+
+Do not generate fake values, placeholder functions, or simulated outputs unless explicitly marked as simulation mode.
+
+The project should be modular, production-ready, well documented, and capable of running on Windows and Linux.
+
+---
+
+# PROJECT TITLE
+
+AI Oscilloscope Assistant
+
+---
+
+# PROJECT OBJECTIVE
+
+Create an intelligent oscilloscope assistant that can connect to a real oscilloscope or ESP32/STM32 acquisition board, capture waveforms, analyze them using Digital Signal Processing (DSP) and Artificial Intelligence, detect waveform faults, explain them in simple language, generate reports, and teach electronics students.
+
+The project should work exactly like a laboratory assistant.
+
+---
+
+# IMPORTANT REQUIREMENTS
+
+Never generate dummy code.
+
+Never create fake dashboards.
+
+Never use random values.
+
+Every feature must actually work.
+
+If hardware is unavailable, create a Simulation Mode that is clearly labeled and uses mathematically generated signals instead of pretending they are real.
+
+---
+
+# DEVELOPMENT APPROACH
+
+Build one module at a time.
+
+Do not continue to the next module until the previous module is fully working and tested.
+
+For every module provide:
+
+* Complete source code
+* Folder structure
+* Installation guide
+* Wiring diagram
+* Test procedure
+* Expected output
+* Troubleshooting guide
+* Demo instructions
+
+---
+
+# MODULE 1 – HARDWARE CONNECTION
+
+Support:
+
+• USB Oscilloscope using SCPI/VISA
+• LAN Oscilloscope using SCPI over Ethernet
+• Serial acquisition using ESP32
+• Serial acquisition using STM32
+• CSV waveform import
+• Oscilloscope screenshot import
+• Webcam mode for reading an oscilloscope display
+
+Automatically detect connected devices.
+
+Display connection status.
+
+Reconnect automatically if disconnected.
+
+---
+
+# MODULE 2 – REAL-TIME DATA ACQUISITION
+
+Acquire waveform samples in real time.
+
+Allow changing:
+
+Sampling Rate
+
+Buffer Size
+
+Channels
+
+Voltage Scale
+
+Time Scale
+
+Trigger
+
+No fake signals.
+
+Read actual samples from hardware.
+
+Store data in memory.
+
+---
+
+# MODULE 3 – SIGNAL VISUALIZATION
+
+Display live waveform.
+
+Features:
+
+Zoom
+
+Pan
+
+Freeze
+
+Trigger Level
+
+Multi-channel View
+
+FFT View
+
+Measurements Cursor
+
+Export PNG
+
+Export CSV
+
+Waveform History
+
+Waveform Comparison
+
+---
+
+# MODULE 4 – DIGITAL SIGNAL PROCESSING
+
+Calculate automatically:
+
+Frequency
+
+Period
+
+Peak Voltage
+
+Peak-to-Peak Voltage
+
+Average Voltage
+
+RMS Voltage
+
+Duty Cycle
+
+Rise Time
+
+Fall Time
+
+Overshoot
+
+Undershoot
+
+Noise Level
+
+THD
+
+FFT Spectrum
+
+Bandwidth
+
+Signal Energy
+
+Signal Power
+
+SNR
+
+Every calculation must use actual DSP algorithms.
+
+Do not estimate values.
+
+---
+
+# MODULE 5 – AI WAVEFORM CLASSIFICATION
+
+Train an AI model using real datasets.
+
+Recognize:
+
+Sine
+
+Square
+
+Triangle
+
+Sawtooth
+
+Pulse
+
+PWM
+
+DC
+
+Noise
+
+Ripple
+
+Mixed Signals
+
+Output:
+
+Signal Name
+
+Confidence
+
+Explanation
+
+---
+
+# MODULE 6 – AI FAULT DETECTION
+
+Detect:
+
+Clipping
+
+Ripple
+
+Noise
+
+Aliasing
+
+Ground Loop
+
+Oscillation
+
+Wrong Gain
+
+Wrong Frequency
+
+Signal Saturation
+
+Broken Sensor
+
+Open Circuit
+
+Short Circuit
+
+Power Supply Ripple
+
+Feedback Oscillation
+
+Component Failure
+
+Loose Connection
+
+For each fault provide:
+
+Fault Name
+
+Confidence
+
+Cause
+
+Evidence
+
+Recommended Fix
+
+Difficulty Level
+
+---
+
+# MODULE 7 – AI LAB ASSISTANT
+
+Integrate an AI assistant.
+
+Students can ask:
+
+Why is my sine wave clipped?
+
+Why is there ripple?
+
+Explain FFT.
+
+What is RMS?
+
+How do I fix this amplifier?
+
+The assistant should use both the measured waveform and electronics knowledge when answering.
+
+---
+
+# MODULE 8 – SCREENSHOT ANALYZER
+
+User uploads an oscilloscope screenshot.
+
+Automatically:
+
+Detect waveform
+
+Extract graph
+
+Estimate measurements
+
+Classify signal
+
+Detect faults
+
+Generate report
+
+Use OpenCV.
+
+---
+
+# MODULE 9 – CAMERA MODE
+
+Use webcam.
+
+Point camera at oscilloscope.
+
+Automatically:
+
+Correct perspective
+
+Detect waveform
+
+Track waveform
+
+Measure signal
+
+Classify signal
+
+Display live results
+
+---
+
+# MODULE 10 – REPORT GENERATOR
+
+Generate professional PDF reports including:
+
+Experiment Name
+
+Student Name
+
+Date
+
+Captured Waveform
+
+FFT
+
+Measurements
+
+Detected Faults
+
+AI Explanation
+
+Recommended Fix
+
+Professor Signature Area
+
+College Logo
+
+---
+
+# MODULE 11 – DATABASE
+
+Store:
+
+Users
+
+Experiments
+
+Waveforms
+
+Reports
+
+AI Predictions
+
+Learning Progress
+
+History
+
+Bookmarks
+
+Support PostgreSQL.
+
+---
+
+# MODULE 12 – LEARNING MODE
+
+Include tutorials:
+
+Oscilloscope Basics
+
+Signals
+
+Amplifiers
+
+Filters
+
+Communication Systems
+
+Digital Electronics
+
+Sensors
+
+Microcontrollers
+
+DSP
+
+Each lesson should include:
+
+Images
+
+Animations
+
+Interactive Quiz
+
+Practical Examples
+
+---
+
+# MODULE 13 – SIMULATION MODE
+
+If no hardware is connected:
+
+Generate mathematically accurate:
+
+Sine
+
+Square
+
+Triangle
+
+PWM
+
+Sawtooth
+
+Pulse
+
+Noise
+
+Ripple
+
+Allow students to inject faults and observe the AI detect them.
+
+Clearly label this mode as "Simulation".
+
+---
+
+# MODULE 14 – FRONTEND
+
+Use:
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+Framer Motion
+
+Chart.js or Plotly
+
+Responsive Design
+
+Dark/Light Theme
+
+Modern laboratory UI
+
+---
+
+# MODULE 15 – BACKEND
+
+Use:
+
+Python
+
+FastAPI
+
+NumPy
+
+SciPy
+
+TensorFlow
+
+OpenCV
+
+PyVISA
+
+PySerial
+
+PostgreSQL
+
+Implement REST APIs with proper error handling and documentation.
+
+---
+
+# MODULE 16 – HARDWARE
+
+Support:
+
+Rigol Oscilloscopes
+
+Siglent Oscilloscopes
+
+Keysight Oscilloscopes
+
+ESP32
+
+STM32
+
+Arduino (basic mode)
+
+Raspberry Pi
+
+Provide complete wiring diagrams and firmware.
+
+---
+
+# MODULE 17 – PROJECT DOCUMENTATION
+
+Generate:
+
+README
+
+Installation Guide
+
+Circuit Diagram
+
+Block Diagram
+
+Architecture Diagram
+
+Flowchart
+
+ER Diagram
+
+Use Case Diagram
+
+Sequence Diagram
+
+PCB Suggestions
+
+Bill of Materials
+
+Testing Plan
+
+User Manual
+
+Maintenance Guide
+
+Future Scope
+
+Patent Possibilities
+
+Presentation Slides
+
+Project Report
+
+Viva Questions
+
+---
+
+# MODULE 18 – TESTING
+
+Create:
+
+Unit Tests
+
+Integration Tests
+
+Hardware Tests
+
+AI Accuracy Tests
+
+Performance Tests
+
+Stress Tests
+
+---
+
+# MODULE 19 – DEMONSTRATION
+
+Create a complete demonstration showing:
+
+1. Hardware setup
+2. Wiring
+3. Software installation
+4. Connecting the oscilloscope
+5. Capturing a live waveform
+6. AI recognizing the waveform
+7. Injecting faults
+8. AI detecting faults
+9. AI explaining the issue
+10. Generating the PDF report
+11. Saving data
+12. Closing the project safely
+
+Provide a full presenter script so I can demonstrate the project during my final-year evaluation.
+
+---
+
+# CODING RULES
+
+* Production-quality code only.
+* No placeholder functions.
+* No fake data.
+* Comment important sections.
+* Use modular architecture.
+* Use Git version control.
+* Keep frontend, backend, firmware, AI model, and documentation in separate folders.
+* Every module must be executable before proceeding to the next.
+
+The final result should be a real engineering product suitable for an ECE final-year major project, placement interviews, technical demonstrations, and future expansion into a commercial educational tool.

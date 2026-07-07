@@ -1,0 +1,923 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: AI Oscilloscope Assistant API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: waveform
+    description: Waveform simulation, DSP analysis, and AI classification
+  - name: experiments
+    description: Experiment CRUD and history
+  - name: reports
+    description: PDF report generation and retrieval
+  - name: learning
+    description: Learning mode topics and quizzes
+  - name: dashboard
+    description: Dashboard summary and stats
+  - name: chat
+    description: AI lab assistant chat
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /waveform/simulate:
+    post:
+      operationId: simulateWaveform
+      tags: [waveform]
+      summary: Generate a mathematically accurate simulated waveform
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateWaveformRequest"
+      responses:
+        "200":
+          description: Generated waveform data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaveformResponse"
+
+  /waveform/analyze:
+    post:
+      operationId: analyzeWaveform
+      tags: [waveform]
+      summary: Run DSP analysis on waveform samples
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeWaveformRequest"
+      responses:
+        "200":
+          description: DSP analysis results including FFT, measurements
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DspAnalysisResult"
+
+  /waveform/classify:
+    post:
+      operationId: classifyWaveform
+      tags: [waveform]
+      summary: AI-classify waveform type (sine, square, triangle, etc.)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClassifyWaveformRequest"
+      responses:
+        "200":
+          description: Classification result with confidence and explanation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WaveformClassification"
+
+  /waveform/detect-faults:
+    post:
+      operationId: detectFaults
+      tags: [waveform]
+      summary: Detect waveform faults using AI analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DetectFaultsRequest"
+      responses:
+        "200":
+          description: List of detected faults with causes and fixes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FaultDetectionResult"
+
+  /chat/conversations:
+    get:
+      operationId: listChatConversations
+      tags: [chat]
+      summary: List all AI lab assistant conversations
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatConversation"
+    post:
+      operationId: createChatConversation
+      tags: [chat]
+      summary: Create a new AI lab assistant conversation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatConversationInput"
+      responses:
+        "201":
+          description: Created conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatConversation"
+
+  /chat/conversations/{id}:
+    get:
+      operationId: getChatConversation
+      tags: [chat]
+      summary: Get conversation with all messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatConversationWithMessages"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteChatConversation
+      tags: [chat]
+      summary: Delete a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /chat/conversations/{id}/messages:
+    get:
+      operationId: listChatMessages
+      tags: [chat]
+      summary: List messages in a conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatMessage"
+    post:
+      operationId: sendChatMessage
+      tags: [chat]
+      summary: Send a message to the AI lab assistant (SSE streaming response)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatMessageInput"
+      responses:
+        "200":
+          description: SSE stream of assistant response chunks
+          content:
+            text/event-stream: {}
+
+  /experiments:
+    get:
+      operationId: listExperiments
+      tags: [experiments]
+      summary: List all saved experiments
+      responses:
+        "200":
+          description: List of experiments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Experiment"
+    post:
+      operationId: createExperiment
+      tags: [experiments]
+      summary: Save a new experiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExperimentInput"
+      responses:
+        "201":
+          description: Created experiment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Experiment"
+
+  /experiments/{id}:
+    get:
+      operationId: getExperiment
+      tags: [experiments]
+      summary: Get a single experiment with full waveform data
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Experiment detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Experiment"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteExperiment
+      tags: [experiments]
+      summary: Delete an experiment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /reports:
+    get:
+      operationId: listReports
+      tags: [reports]
+      summary: List all generated reports
+      responses:
+        "200":
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Report"
+    post:
+      operationId: generateReport
+      tags: [reports]
+      summary: Generate a PDF report for an experiment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateReportInput"
+      responses:
+        "201":
+          description: Generated report metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+
+  /reports/{id}:
+    get:
+      operationId: getReport
+      tags: [reports]
+      summary: Get report metadata
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Report metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /learning/topics:
+    get:
+      operationId: listLearningTopics
+      tags: [learning]
+      summary: List all learning topics
+      responses:
+        "200":
+          description: List of learning topics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LearningTopic"
+
+  /learning/topics/{id}:
+    get:
+      operationId: getLearningTopic
+      tags: [learning]
+      summary: Get learning topic detail with lessons and quiz
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Learning topic with full content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LearningTopicDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard summary statistics
+      responses:
+        "200":
+          description: Summary stats for the dashboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    SimulateWaveformRequest:
+      type: object
+      required: [signalType, frequency, amplitude, sampleRate, duration]
+      properties:
+        signalType:
+          type: string
+          enum: [sine, square, triangle, sawtooth, pwm, pulse, noise, ripple, dc]
+        frequency:
+          type: number
+          description: Signal frequency in Hz
+        amplitude:
+          type: number
+          description: Peak amplitude in volts
+        sampleRate:
+          type: integer
+          description: Samples per second
+        duration:
+          type: number
+          description: Duration in seconds
+        dutyCycle:
+          type: number
+          description: Duty cycle for square/PWM/pulse (0-1)
+        noiseLevel:
+          type: number
+          description: Noise amplitude to add (0 = none)
+        dcOffset:
+          type: number
+          description: DC offset in volts
+        faultType:
+          type: string
+          enum: [none, clipping, ripple, aliasing, groundLoop, saturation, openCircuit]
+          description: Fault to inject into the signal
+        faultSeverity:
+          type: number
+          description: Fault severity 0-1
+
+    WaveformResponse:
+      type: object
+      required: [samples, sampleRate, duration, signalType, frequency, amplitude]
+      properties:
+        samples:
+          type: array
+          items:
+            type: number
+        sampleRate:
+          type: integer
+        duration:
+          type: number
+        signalType:
+          type: string
+        frequency:
+          type: number
+        amplitude:
+          type: number
+        timestamps:
+          type: array
+          items:
+            type: number
+
+    AnalyzeWaveformRequest:
+      type: object
+      required: [samples, sampleRate]
+      properties:
+        samples:
+          type: array
+          items:
+            type: number
+        sampleRate:
+          type: integer
+
+    DspAnalysisResult:
+      type: object
+      required: [frequency, period, peakVoltage, peakToPeak, avgVoltage, rmsVoltage, dutyCycle, riseTime, fallTime, overshoot, undershoot, noiseLevel, thd, snr, bandwidth, signalEnergy, signalPower, fftFrequencies, fftMagnitudes]
+      properties:
+        frequency:
+          type: number
+        period:
+          type: number
+        peakVoltage:
+          type: number
+        peakToPeak:
+          type: number
+        avgVoltage:
+          type: number
+        rmsVoltage:
+          type: number
+        dutyCycle:
+          type: number
+        riseTime:
+          type: number
+        fallTime:
+          type: number
+        overshoot:
+          type: number
+        undershoot:
+          type: number
+        noiseLevel:
+          type: number
+        thd:
+          type: number
+          description: Total Harmonic Distortion as percentage
+        snr:
+          type: number
+          description: Signal-to-Noise Ratio in dB
+        bandwidth:
+          type: number
+        signalEnergy:
+          type: number
+        signalPower:
+          type: number
+        fftFrequencies:
+          type: array
+          items:
+            type: number
+        fftMagnitudes:
+          type: array
+          items:
+            type: number
+
+    ClassifyWaveformRequest:
+      type: object
+      required: [samples, sampleRate, analysisResult]
+      properties:
+        samples:
+          type: array
+          items:
+            type: number
+        sampleRate:
+          type: integer
+        analysisResult:
+          $ref: "#/components/schemas/DspAnalysisResult"
+
+    WaveformClassification:
+      type: object
+      required: [signalType, confidence, explanation, characteristics]
+      properties:
+        signalType:
+          type: string
+        confidence:
+          type: number
+        explanation:
+          type: string
+        characteristics:
+          type: array
+          items:
+            type: string
+        alternativeTypes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlternativeClassification"
+
+    AlternativeClassification:
+      type: object
+      required: [signalType, confidence]
+      properties:
+        signalType:
+          type: string
+        confidence:
+          type: number
+
+    DetectFaultsRequest:
+      type: object
+      required: [samples, sampleRate, analysisResult]
+      properties:
+        samples:
+          type: array
+          items:
+            type: number
+        sampleRate:
+          type: integer
+        analysisResult:
+          $ref: "#/components/schemas/DspAnalysisResult"
+
+    FaultDetectionResult:
+      type: object
+      required: [faults, overallHealth, summary]
+      properties:
+        faults:
+          type: array
+          items:
+            $ref: "#/components/schemas/DetectedFault"
+        overallHealth:
+          type: string
+          enum: [good, warning, critical]
+        summary:
+          type: string
+
+    DetectedFault:
+      type: object
+      required: [name, confidence, cause, evidence, recommendedFix, difficultyLevel, severity]
+      properties:
+        name:
+          type: string
+        confidence:
+          type: number
+        cause:
+          type: string
+        evidence:
+          type: string
+        recommendedFix:
+          type: string
+        difficultyLevel:
+          type: string
+          enum: [easy, medium, hard]
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+
+    ChatConversation:
+      type: object
+      required: [id, title, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        messageCount:
+          type: integer
+
+    ChatConversationInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        waveformContext:
+          type: ["string", "null"]
+          description: JSON string of current waveform analysis context
+
+    ChatConversationWithMessages:
+      type: object
+      required: [id, title, createdAt, messages]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+
+    ChatMessage:
+      type: object
+      required: [id, conversationId, role, content, createdAt]
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        role:
+          type: string
+        content:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    ChatMessageInput:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+        waveformContext:
+          type: ["string", "null"]
+          description: JSON string of current waveform analysis to inject as context
+
+    Experiment:
+      type: object
+      required: [id, name, signalType, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        studentName:
+          type: ["string", "null"]
+        signalType:
+          type: string
+        frequency:
+          type: ["number", "null"]
+        amplitude:
+          type: ["number", "null"]
+        sampleRate:
+          type: integer
+        duration:
+          type: number
+        samplesJson:
+          type: ["string", "null"]
+          description: JSON-encoded array of samples
+        analysisJson:
+          type: ["string", "null"]
+          description: JSON-encoded DSP analysis result
+        classificationJson:
+          type: ["string", "null"]
+          description: JSON-encoded classification result
+        faultsJson:
+          type: ["string", "null"]
+          description: JSON-encoded fault detection result
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    ExperimentInput:
+      type: object
+      required: [name, signalType, sampleRate, duration]
+      properties:
+        name:
+          type: string
+        studentName:
+          type: string
+        signalType:
+          type: string
+        frequency:
+          type: number
+        amplitude:
+          type: number
+        sampleRate:
+          type: integer
+        duration:
+          type: number
+        samplesJson:
+          type: string
+        analysisJson:
+          type: string
+        classificationJson:
+          type: string
+        faultsJson:
+          type: string
+        notes:
+          type: string
+
+    Report:
+      type: object
+      required: [id, experimentId, studentName, experimentName, createdAt, status]
+      properties:
+        id:
+          type: integer
+        experimentId:
+          type: ["integer", "null"]
+        studentName:
+          type: string
+        experimentName:
+          type: string
+        collegeName:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, ready, failed]
+        pdfBase64:
+          type: ["string", "null"]
+          description: Base64-encoded PDF data
+        createdAt:
+          type: string
+          format: date-time
+
+    GenerateReportInput:
+      type: object
+      required: [studentName, experimentName]
+      properties:
+        experimentId:
+          type: integer
+        studentName:
+          type: string
+        experimentName:
+          type: string
+        collegeName:
+          type: string
+        aiExplanation:
+          type: string
+        analysisJson:
+          type: string
+        classificationJson:
+          type: string
+        faultsJson:
+          type: string
+        samplesJson:
+          type: string
+
+    LearningTopic:
+      type: object
+      required: [id, title, category, description, lessonCount]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        lessonCount:
+          type: integer
+        icon:
+          type: string
+
+    LearningTopicDetail:
+      type: object
+      required: [id, title, category, description, lessons, quiz]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lesson"
+        quiz:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuizQuestion"
+
+    Lesson:
+      type: object
+      required: [title, content]
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        keyPoints:
+          type: array
+          items:
+            type: string
+        formula:
+          type: ["string", "null"]
+
+    QuizQuestion:
+      type: object
+      required: [question, options, correctIndex, explanation]
+      properties:
+        question:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        correctIndex:
+          type: integer
+        explanation:
+          type: string
+
+    DashboardStats:
+      type: object
+      required: [totalExperiments, totalReports, totalConversations, recentExperiments, signalTypeBreakdown, faultTypeBreakdown]
+      properties:
+        totalExperiments:
+          type: integer
+        totalReports:
+          type: integer
+        totalConversations:
+          type: integer
+        recentExperiments:
+          type: array
+          items:
+            $ref: "#/components/schemas/Experiment"
+        signalTypeBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/BreakdownItem"
+        faultTypeBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/BreakdownItem"
+
+    BreakdownItem:
+      type: object
+      required: [label, count]
+      properties:
+        label:
+          type: string
+        count:
+          type: integer
+
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

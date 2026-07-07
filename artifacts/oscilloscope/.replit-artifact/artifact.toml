@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "AI Oscilloscope Assistant"
+version = "1.0.0"
+id = "artifacts/oscilloscope"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22584
+
+[services.development]
+run = "pnpm --filter @workspace/oscilloscope run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/oscilloscope", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/oscilloscope/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22584"
+BASE_PATH = "/"
