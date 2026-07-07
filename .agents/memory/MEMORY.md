@@ -1,0 +1,3 @@
+- [Express body parser limit](express-body-limit.md) — waveform sample arrays exceed default 100kb limit; must set `express.json({ limit: "10mb" })` for this project.
+- [FFT normalization](fft-normalization.md) — normalize FFT magnitudes by the padded (power-of-2) length, not the original sample count, or spectral amplitudes are wrong.
+- [SSE chat streaming pattern](sse-chat-pattern.md) — reset isStreaming in a `finally` block after the reader loop, not only on `data.done`, or UI locks on error/early stream close.
